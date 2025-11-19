@@ -1,98 +1,348 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Clothing Shop Backend API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A NestJS-based backend API for a clothing shop with authentication using JWT Bearer tokens and Google OAuth.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Features
 
-## Description
+- ✅ **JWT Authentication**: Secure token-based authentication
+- ✅ **Google OAuth**: Social login with Google
+- ✅ **TypeORM**: PostgreSQL database integration
+- ✅ **Swagger Documentation**: Interactive API documentation
+- ✅ **User Management**: User registration, login, and profile management
+- ✅ **Bearer Token Protection**: Automatic route protection with JWT guards
+- ✅ **Clean Architecture**: Following NestJS best practices and design patterns
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Tech Stack
 
-## Project setup
+- **Framework**: NestJS 11
+- **Database**: PostgreSQL with TypeORM
+- **Authentication**: Passport.js (JWT + Google OAuth)
+- **Validation**: class-validator & class-transformer
+- **Documentation**: Swagger/OpenAPI
+- **Language**: TypeScript
 
-```bash
-$ npm install
-```
+## Prerequisites
 
-## Compile and run the project
+- Node.js (v18 or higher)
+- PostgreSQL (v12 or higher)
+- Google OAuth credentials (for OAuth login)
+
+## Installation
+
+1. **Clone the repository**
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+git clone <repository-url>
+cd shop-back
 ```
 
-## Run tests
+2. **Install dependencies**
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm install
 ```
 
-## Deployment
+3. **Configure environment variables**
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Copy the `.env.example` file and update with your credentials:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+cp .env.example .env
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Update the `.env` file with your configuration:
 
-## Resources
+```env
+# Database
+DATABASE_HOST=localhost
+DATABASE_PORT=5432
+DATABASE_USER=postgres
+DATABASE_PASSWORD=your_password
+DATABASE_NAME=shop_db
 
-Check out a few resources that may come in handy when working with NestJS:
+# JWT
+JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
+JWT_EXPIRATION=7d
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+# Google OAuth
+GOOGLE_CLIENT_ID=your-google-client-id
+GOOGLE_CLIENT_SECRET=your-google-client-secret
+GOOGLE_CALLBACK_URL=http://localhost:3000/api/auth/google/callback
 
-## Support
+# App
+PORT=3000
+NODE_ENV=development
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+4. **Create the database**
 
-## Stay in touch
+```bash
+# Connect to PostgreSQL
+psql -U postgres
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+# Create database
+CREATE DATABASE shop_db;
+```
+
+## Getting Google OAuth Credentials
+
+1. Go to [Google Cloud Console](https://console.cloud.google.com/)
+2. Create a new project or select an existing one
+3. Enable the Google+ API
+4. Go to "Credentials" → "Create Credentials" → "OAuth client ID"
+5. Configure the OAuth consent screen
+6. Create OAuth 2.0 Client ID:
+   - Application type: Web application
+   - Authorized redirect URIs: `http://localhost:3000/api/auth/google/callback`
+7. Copy the Client ID and Client Secret to your `.env` file
+
+## Running the Application
+
+### Development mode
+
+```bash
+npm run start:dev
+```
+
+### Production mode
+
+```bash
+npm run build
+npm run start:prod
+```
+
+The API will be available at `http://localhost:3000`
+
+## API Documentation
+
+Once the application is running, access the Swagger documentation at:
+
+```
+http://localhost:3000/api/docs
+```
+
+## API Endpoints
+
+### Public Endpoints (No authentication required)
+
+- `GET /` - Welcome message
+- `POST /api/auth/register` - Register a new user
+- `POST /api/auth/login` - Login with email/password
+- `GET /api/auth/google` - Initiate Google OAuth login
+- `GET /api/auth/google/callback` - Google OAuth callback
+
+### Protected Endpoints (Requires Bearer token)
+
+- `GET /api/auth/profile` - Get current user profile
+
+## Usage Examples
+
+### 1. Register a new user
+
+```bash
+curl -X POST http://localhost:3000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "user@example.com",
+    "password": "Password123!",
+    "firstName": "John",
+    "lastName": "Doe"
+  }'
+```
+
+### 2. Login
+
+```bash
+curl -X POST http://localhost:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "user@example.com",
+    "password": "Password123!"
+  }'
+```
+
+Response:
+
+```json
+{
+  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "user": {
+    "id": "123e4567-e89b-12d3-a456-426614174000",
+    "email": "user@example.com",
+    "firstName": "John",
+    "lastName": "Doe",
+    "provider": "local",
+    "isEmailVerified": false
+  }
+}
+```
+
+### 3. Access protected endpoint
+
+```bash
+curl -X GET http://localhost:3000/api/auth/profile \
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN"
+```
+
+### 4. Google OAuth Login
+
+Open in browser:
+
+```
+http://localhost:3000/api/auth/google
+```
+
+## Project Structure
+
+```
+src/
+├── config/                 # Configuration files
+│   ├── app.config.ts
+│   ├── database.config.ts
+│   ├── jwt.config.ts
+│   └── google.config.ts
+├── modules/
+│   ├── auth/              # Authentication module
+│   │   ├── controllers/   # Auth controllers
+│   │   ├── decorators/    # Custom decorators (@Public, @CurrentUser)
+│   │   ├── guards/        # Auth guards (JWT, Google)
+│   │   ├── models/        # DTOs
+│   │   ├── services/      # Auth service
+│   │   ├── strategies/    # Passport strategies (JWT, Google)
+│   │   └── auth.module.ts
+│   └── users/             # Users module
+│       ├── entities/      # User entity
+│       ├── users.service.ts
+│       └── users.module.ts
+├── app.module.ts          # Main application module
+└── main.ts                # Application entry point
+```
+
+## Security Features
+
+- **Password Hashing**: Passwords are hashed using bcrypt
+- **JWT Tokens**: Secure token-based authentication
+- **Global JWT Guard**: All routes are protected by default
+- **Public Decorator**: Explicitly mark public routes with `@Public()`
+- **Input Validation**: All inputs are validated using class-validator
+- **CORS Enabled**: Cross-origin requests are supported
+
+## Database Schema
+
+### Users Table
+
+| Column          | Type      | Description                                |
+| --------------- | --------- | ------------------------------------------ |
+| id              | UUID      | Primary key                                |
+| email           | String    | Unique user email                          |
+| password        | String    | Hashed password (nullable for OAuth users) |
+| firstName       | String    | User's first name                          |
+| lastName        | String    | User's last name                           |
+| avatar          | String    | Profile picture URL                        |
+| provider        | Enum      | Authentication provider (local/google)     |
+| providerId      | String    | OAuth provider ID                          |
+| isActive        | Boolean   | Account active status                      |
+| isEmailVerified | Boolean   | Email verification status                  |
+| createdAt       | Timestamp | Account creation date                      |
+| updatedAt       | Timestamp | Last update date                           |
+
+## Development
+
+### Running tests
+
+```bash
+# Unit tests
+npm run test
+
+# E2E tests
+npm run test:e2e
+
+# Test coverage
+npm run test:cov
+```
+
+### Linting
+
+```bash
+npm run lint
+```
+
+### Formatting
+
+```bash
+npm run format
+```
+
+## Environment Variables
+
+| Variable             | Description                          | Default                                        |
+| -------------------- | ------------------------------------ | ---------------------------------------------- |
+| PORT                 | Application port                     | 3000                                           |
+| NODE_ENV             | Environment (development/production) | development                                    |
+| DATABASE_HOST        | PostgreSQL host                      | localhost                                      |
+| DATABASE_PORT        | PostgreSQL port                      | 5432                                           |
+| DATABASE_USER        | Database user                        | postgres                                       |
+| DATABASE_PASSWORD    | Database password                    | postgres                                       |
+| DATABASE_NAME        | Database name                        | shop_db                                        |
+| JWT_SECRET           | JWT secret key                       | Required                                       |
+| JWT_EXPIRATION       | Token expiration time                | 7d                                             |
+| GOOGLE_CLIENT_ID     | Google OAuth client ID               | Required for OAuth                             |
+| GOOGLE_CLIENT_SECRET | Google OAuth client secret           | Required for OAuth                             |
+| GOOGLE_CALLBACK_URL  | Google OAuth callback URL            | http://localhost:3000/api/auth/google/callback |
+
+## Adding New Protected Routes
+
+By default, all routes are protected. To make a route public, use the `@Public()` decorator:
+
+```typescript
+import { Public } from './modules/auth/decorators/public.decorator';
+
+@Controller('products')
+export class ProductsController {
+  @Public()
+  @Get()
+  findAll() {
+    // This endpoint is accessible without authentication
+  }
+
+  @Get('my-orders')
+  getMyOrders(@CurrentUser() user: User) {
+    // This endpoint requires authentication
+  }
+}
+```
+
+## Getting the Current User
+
+Use the `@CurrentUser()` decorator to access the authenticated user:
+
+```typescript
+import { CurrentUser } from './modules/auth/decorators/current-user.decorator';
+import { User } from './modules/users/entities/user.entity';
+
+@Get('profile')
+getProfile(@CurrentUser() user: User) {
+  return user;
+}
+```
+
+## Future Enhancements
+
+- [ ] Email verification
+- [ ] Password reset functionality
+- [ ] Refresh tokens
+- [ ] Role-based access control (RBAC)
+- [ ] Rate limiting
+- [ ] API versioning
+- [ ] Logging system
+- [ ] Product management endpoints
+- [ ] Order management
+- [ ] Shopping cart functionality
 
 ## License
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+[MIT](LICENSE)
+
+## Support
+
+For issues and questions, please create an issue in the repository.
